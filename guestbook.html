@@ -81,8 +81,19 @@ textarea{height:110px;resize:none}
 <div class="list"><h2>응원 메시지</h2><div id="list"></div></div>
 </main>
 
-<script>
-const DEMO=true; // 서버(Firebase) 연결하면 false 로 바꿉니다
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getFirestore,collection,addDoc,query,orderBy,onSnapshot,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={
+  apiKey:"AIzaSyAcUVYPvnVKFXwZxosHqYYXuFYiYdhFpAw",
+  authDomain:"jh-hs-0403.firebaseapp.com",
+  projectId:"jh-hs-0403",
+  storageBucket:"jh-hs-0403.firebasestorage.app",
+  messagingSenderId:"10647372808",
+  appId:"1:10647372808:web:d02ee0c01984fd12bafdbd"
+};
+const db=getFirestore(initializeApp(firebaseConfig));
+const DEMO=false; // true 로 바꾸면 샘플 캐릭터가 보입니다
 const $=id=>document.getElementById(id);
 const SKIN=['#f7d3b5','#e8b98f','#c98f63'],HAIR=['#3a2a22','#7a4a2a','#d9a441','#222226','#b8502f'],
 SHIRT=['#e8688a','#4a86d8','#4fae6a','#f0a93b','#9a7bd0','#ec7f55'],PROPS=['없음','머플러','깃발','모자','안경'],HAIRN=['짧은','단발','올림'];
@@ -108,12 +119,7 @@ function av(o,suit){
   return s+'</svg>';
 }
 
-// 저장소: 지금은 이 기기에만 저장. 나중에 Firebase 로 이 부분만 교체
-const KEY='gb-demo-v1';
-const STORE={
-  list(){try{return JSON.parse(localStorage.getItem(KEY)||'[]').map(norm)}catch(e){return[]}},
-  add(e){const l=this.list();l.push(norm(e));try{localStorage.setItem(KEY,JSON.stringify(l))}catch(x){}}
-};
+let ENTRIES=[];
 const SAMPLES=[
  {name:'샘플1',msg:'결혼 축하해! 평생 행복하게 살아 (샘플 메시지)',hair:0,hc:0,skin:0,shirt:0,prop:1,ts:1,s:1},
  {name:'샘플2',msg:'봄에 야외 결혼식이라니 너무 좋다 (샘플 메시지)',hair:1,hc:2,skin:1,shirt:2,prop:4,ts:2,s:1},
@@ -129,7 +135,7 @@ function bubble(e,i){
   document.querySelectorAll('.seat').forEach((x,k)=>x.classList.toggle('cur',k===i));
 }
 function render(){
-  const all=(DEMO?SAMPLES:[]).concat(STORE.list());
+  const all=(DEMO?SAMPLES:[]).concat(ENTRIES);
   $('cnt').textContent=all.length;
   const rows=Math.max(4,Math.ceil(all.length/6)),S=$('seats');S.textContent='';
   for(let i=0;i<rows*6;i++){
@@ -165,16 +171,24 @@ const COLORS={hc:HAIR,skin:SKIN,shirt:SHIRT};
 });
 function paint(){$('pv').innerHTML=av(st);document.querySelectorAll('#opts button').forEach(b=>b.classList.toggle('on',st[b.dataset.k]==b.dataset.i))}
 $('ms').oninput=()=>$('ct').textContent=$('ms').value.length+' / 300';
-$('f').onsubmit=ev=>{
+$('f').onsubmit=async ev=>{
   ev.preventDefault();
   const name=$('nm').value.trim(),msg=$('ms').value.trim();
   if(!name||!msg){$('er').textContent='이름과 메시지를 모두 적어주세요.';return}
   $('er').textContent='';
-  STORE.add(Object.assign({},st,{name,msg,ts:Date.now()}));
-  $('ms').value='';$('ct').textContent='0 / 300';render();
-  document.querySelector('.stand').scrollIntoView({behavior:'smooth'});
+  const btn=document.querySelector('.go');btn.disabled=true;
+  try{
+    await addDoc(collection(db,'guestbook'),{name,msg,hair:st.hair,hc:st.hc,skin:st.skin,shirt:st.shirt,prop:st.prop,ts:serverTimestamp()});
+    $('ms').value='';$('ct').textContent='0 / 300';
+    document.querySelector('.stand').scrollIntoView({behavior:'smooth'});
+  }catch(e){$('er').textContent='저장하지 못했어요. 잠시 후 다시 시도해 주세요.'}
+  btn.disabled=false;
 };
 paint();render();
+onSnapshot(query(collection(db,'guestbook'),orderBy('ts','asc')),snap=>{
+  ENTRIES=snap.docs.map(d=>{const v=d.data({serverTimestamps:'estimate'});return norm(Object.assign({},v,{ts:v.ts&&v.ts.toMillis?v.ts.toMillis():Date.now()}))});
+  render();
+},()=>{$('bub').textContent='메시지를 불러오지 못했어요. 잠시 후 새로고침 해주세요.'});
 </script>
 </body>
 </html>
