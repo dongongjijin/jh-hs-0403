@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>응원 메시지 · 이준희 안희수 결혼식</title>
+<meta name="claude:search" content="Wedding guestbook set in a soccer stadium: guests pick a soft clay-style character, sit in the stands and leave a congratulation message. Also called a stadium guestbook or avatar guestbook.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--ink:#1a1a1a;--sub:#74797a;--line:#e4e8e5;--g:#1f6b40;--seat:#2f7a4d}
+*{box-sizing:border-box}
+body{margin:0;background:#d6dbd7;color:var(--ink);font:400 15px/1.7 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;word-break:keep-all}
+main{max-width:480px;margin:0 auto;background:#fff}
+a{color:inherit}
+.sb{background:#141a16;color:#fff;text-align:center;padding:18px 16px 16px;position:relative}
+.sb a{position:absolute;left:14px;top:16px;font-size:13px;color:#9fb5a7;text-decoration:none}
+.sb h1{margin:0;font-size:18px;font-weight:700}
+.sb p{margin:4px 0 0;font-size:12px;color:#9fb5a7}
+.sb b{color:#fff;font-size:22px;font-variant-numeric:tabular-nums}
+.stand{background:linear-gradient(#aab9c1,#d7dfe3);padding:16px 12px 6px}
+.bub{min-height:68px;background:#fff;padding:10px 14px;font-size:14px;margin-bottom:14px;box-shadow:0 4px 12px #0001}
+.bub b{display:block;font-weight:700}
+.seats{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.seat{position:relative;aspect-ratio:1;cursor:default}
+.seat svg{position:absolute;left:0;bottom:16%;width:100%;height:92%}
+.seat::after{content:"";position:absolute;left:6%;right:6%;bottom:0;height:36%;border-radius:8px 8px 3px 3px;background:linear-gradient(#3b8d5c,var(--seat))}
+.seat[role=button]{cursor:pointer}
+.seat.cur svg{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 3px #fff)}
+.pitch{height:116px;position:relative;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding-bottom:8px;background:repeating-linear-gradient(90deg,#4f9f63 0 44px,#58aa6c 44px 88px);border-top:4px solid #fff}
+.pitch svg{width:76px;height:76px}
+.pitch::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #fff6}
+form{padding:36px 24px 20px}
+h2{font-size:16px;margin:0 0 18px;font-weight:700}
+.pv{width:120px;height:120px;margin:0 auto 8px;background:#eef4ef}
+.pv svg{width:100%;height:100%}
+.opt{display:flex;align-items:center;gap:10px;margin:8px 0}
+.opt>span{width:60px;font-size:13px;color:var(--sub)}
+.opt div{display:flex;gap:6px;flex-wrap:wrap}
+.opt button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.opt button.sw{width:30px;height:30px;padding:0}
+.opt button.on{border:2px solid var(--ink);font-weight:700}
+input,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #cfd6d1;margin-top:10px;border-radius:0;background:#fff}
+textarea{height:110px;resize:none}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:var(--sub)}
+.go{width:100%;margin-top:14px;padding:14px;border:0;background:var(--g);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#er{color:#c0392b;font-size:13px;min-height:20px;margin-top:6px}
+.note{margin:0 24px;padding:10px 12px;background:#f3f6f4;color:var(--sub);font-size:12.5px}
+.list{padding:30px 24px 60px}
+.item{display:flex;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.item svg{flex:none;width:52px;height:52px;background:#eef4ef}
+.item small{color:var(--sub);margin-left:6px}
+.item p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="hl" cx=".32" cy=".25" r=".78"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></radialGradient>
+</defs></svg>
+<main>
+<div class="sb"><a href="index.html">← 청첩장</a><h1>이준희 ♥ 안희수</h1><p>WEDDING MATCH · 2027.04.03 14:00</p><p>관중석에 앉은 응원 <b id="cnt">0</b></p></div>
+
+<div class="stand">
+  <div class="bub" id="bub"></div>
+  <div class="seats" id="seats"></div>
+</div>
+<div class="pitch" id="pitch"></div>
+
+<form id="f" autocomplete="off">
+  <h2>관중석에 앉기</h2>
+  <div class="pv" id="pv"></div>
+  <div id="opts"></div>
+  <input id="nm" maxlength="10" placeholder="이름 (10자까지)" aria-label="이름">
+  <textarea id="ms" maxlength="300" placeholder="축하 메시지를 남겨주세요" aria-label="축하 메시지"></textarea>
+  <div class="row"><span id="ct">0 / 300</span></div>
+  <div id="er" role="alert"></div>
+  <button class="go" type="submit">응원 메시지 남기기</button>
+</form>
+<p class="note" id="note">연습 모드예요. 지금 남긴 메시지는 이 기기에서만 보여요. (서버 연결 후 모두에게 보이게 바뀝니다)</p>
+
+<div class="list"><h2>응원 메시지</h2><div id="list"></div></div>
+</main>
+
+<script>
+const DEMO=true; // 서버(Firebase) 연결하면 false 로 바꿉니다
+const $=id=>document.getElementById(id);
+const SKIN=['#f7d3b5','#e8b98f','#c98f63'],HAIR=['#3a2a22','#7a4a2a','#d9a441','#222226','#b8502f'],
+SHIRT=['#e8688a','#4a86d8','#4fae6a','#f0a93b','#9a7bd0','#ec7f55'],PROPS=['없음','머플러','깃발','모자','안경'],HAIRN=['짧은','단발','올림'];
+const cl=(v,n)=>{v=parseInt(v,10);return v>=0&&v<n?v:0};
+const norm=e=>({name:String(e.name||'').slice(0,10),msg:String(e.msg||'').slice(0,300),ts:+e.ts||0,hair:cl(e.hair,3),hc:cl(e.hc,5),skin:cl(e.skin,3),shirt:cl(e.shirt,6),prop:cl(e.prop,5),s:!!e.s});
+
+// 클레이 느낌 캐릭터 (하이라이트 + 부드러운 그림자)
+function av(o,suit){
+  const sk=SKIN[o.skin],hc=HAIR[o.hc],sh=suit||SHIRT[o.shirt],H='<circle cx="32" cy="27" r="19" fill="url(#hl)"/>';
+  let s='<svg viewBox="0 0 72 72" aria-hidden="true">';
+  if(o.prop==2)s+='<path d="M54 18V62" stroke="#9b7653" stroke-width="3" stroke-linecap="round"/><path d="M54 18h15v12H54z" fill="#e5484d"/><path d="M54 18h15v12H54z" fill="url(#hl)"/>';
+  s+='<ellipse cx="32" cy="68" rx="21" ry="4" fill="#0002"/>';
+  s+='<rect x="12" y="38" width="40" height="30" rx="15" fill="'+sh+'"/><rect x="12" y="38" width="40" height="30" rx="15" fill="url(#hl)"/>';
+  if(o.prop==1)s+='<path d="M16 41Q32 54 48 41V50Q32 62 16 50Z" fill="#fff"/><path d="M16 46Q32 59 48 46V50Q32 62 16 50Z" fill="#e5484d"/>';
+  if(o.hair==1)s+='<path d="M11 28C9 3 55 3 53 28V42C53 47 45 47 45 42V28H19V42C19 47 11 47 11 42Z" fill="'+hc+'"/>';
+  s+='<circle cx="32" cy="27" r="19" fill="'+sk+'"/>';
+  s+='<path d="M13 26C12 6 52 6 51 26C46 17 18 17 13 26Z" fill="'+hc+'"/>';
+  if(o.hair==2)s+='<circle cx="32" cy="8" r="7.5" fill="'+hc+'"/>';
+  s+=H;
+  if(o.prop==3)s+='<path d="M12 22C12 4 52 4 52 22Z" fill="#2e6ad1"/><rect x="9" y="20" width="46" height="5" rx="2.5" fill="#2557ad"/><path d="M12 22C12 4 52 4 52 22Z" fill="url(#hl)"/>';
+  s+='<circle cx="25" cy="29" r="2.3" fill="#3b2a25"/><circle cx="39" cy="29" r="2.3" fill="#3b2a25"/><ellipse cx="19.5" cy="35" rx="4" ry="2.5" fill="#ff7b7b" opacity=".35"/><ellipse cx="44.5" cy="35" rx="4" ry="2.5" fill="#ff7b7b" opacity=".35"/><path d="M28 35Q32 39 36 35" stroke="#3b2a25" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+  if(o.prop==4)s+='<g fill="none" stroke="#3b2a25" stroke-width="1.6"><circle cx="25" cy="29" r="5.5"/><circle cx="39" cy="29" r="5.5"/><path d="M30.5 29h3"/></g>';
+  return s+'</svg>';
+}
+
+// 저장소: 지금은 이 기기에만 저장. 나중에 Firebase 로 이 부분만 교체
+const KEY='gb-demo-v1';
+const STORE={
+  list(){try{return JSON.parse(localStorage.getItem(KEY)||'[]').map(norm)}catch(e){return[]}},
+  add(e){const l=this.list();l.push(norm(e));try{localStorage.setItem(KEY,JSON.stringify(l))}catch(x){}}
+};
+const SAMPLES=[
+ {name:'샘플1',msg:'결혼 축하해! 평생 행복하게 살아 (샘플 메시지)',hair:0,hc:0,skin:0,shirt:0,prop:1,ts:1,s:1},
+ {name:'샘플2',msg:'봄에 야외 결혼식이라니 너무 좋다 (샘플 메시지)',hair:1,hc:2,skin:1,shirt:2,prop:4,ts:2,s:1},
+ {name:'샘플3',msg:'응원하러 갈게! 골 넣어라 (샘플 메시지)',hair:2,hc:1,skin:0,shirt:1,prop:2,ts:3,s:1},
+ {name:'샘플4',msg:'둘이 너무 잘 어울려요 (샘플 메시지)',hair:0,hc:3,skin:2,shirt:3,prop:3,ts:4,s:1}
+].map(norm);
+
+function bubble(e,i){
+  const b=$('bub');b.textContent='';
+  if(!e){b.textContent='아직 앉은 사람이 없어요. 첫 번째 응원을 남겨주세요.';return}
+  const n=document.createElement('b');n.textContent=e.name;
+  b.append(n,e.msg);
+  document.querySelectorAll('.seat').forEach((x,k)=>x.classList.toggle('cur',k===i));
+}
+function render(){
+  const all=(DEMO?SAMPLES:[]).concat(STORE.list());
+  $('cnt').textContent=all.length;
+  const rows=Math.max(4,Math.ceil(all.length/6)),S=$('seats');S.textContent='';
+  for(let i=0;i<rows*6;i++){
+    const d=document.createElement('div'),e=all[i];d.className='seat';
+    if(e){d.innerHTML=av(e);d.setAttribute('role','button');d.tabIndex=0;d.setAttribute('aria-label',e.name+'님의 메시지 보기');
+      d.onclick=()=>bubble(e,i);d.onkeydown=ev=>{if(ev.key==='Enter')bubble(e,i)}}
+    S.appendChild(d);
+  }
+  bubble(all[all.length-1],all.length-1);
+  const L=$('list');L.textContent='';
+  all.slice().reverse().forEach(e=>{
+    const it=document.createElement('div');it.className='item';it.innerHTML=av(e);
+    const t=document.createElement('div'),n=document.createElement('b'),sm=document.createElement('small'),p=document.createElement('p');
+    n.textContent=e.name;sm.textContent=e.s?'샘플':new Date(e.ts).toLocaleDateString('ko-KR');p.textContent=e.msg;
+    t.append(n,sm,p);it.appendChild(t);L.appendChild(it);
+  });
+}
+$('pitch').innerHTML=av({hair:0,hc:3,skin:0,shirt:0,prop:0},'#2b2f3a')+av({hair:1,hc:0,skin:0,shirt:0,prop:0},'#ffffff');
+$('note').hidden=!DEMO;
+
+// 캐릭터 고르기
+const st={hair:0,hc:0,skin:0,shirt:1,prop:0};
+const COLORS={hc:HAIR,skin:SKIN,shirt:SHIRT};
+[['머리 모양','hair',HAIRN],['머리 색','hc',HAIR],['피부','skin',SKIN],['유니폼','shirt',SHIRT],['소품','prop',PROPS]].forEach(([lab,k,arr])=>{
+  const r=document.createElement('div'),box=document.createElement('div');r.className='opt';
+  r.innerHTML='<span>'+lab+'</span>';
+  arr.forEach((v,i)=>{
+    const b=document.createElement('button');b.type='button';b.dataset.k=k;b.dataset.i=i;
+    if(COLORS[k]){b.className='sw';b.style.background=v;b.setAttribute('aria-label',lab+' '+(i+1))}else b.textContent=v;
+    b.onclick=()=>{st[k]=i;paint()};box.appendChild(b);
+  });
+  r.appendChild(box);$('opts').appendChild(r);
+});
+function paint(){$('pv').innerHTML=av(st);document.querySelectorAll('#opts button').forEach(b=>b.classList.toggle('on',st[b.dataset.k]==b.dataset.i))}
+$('ms').oninput=()=>$('ct').textContent=$('ms').value.length+' / 300';
+$('f').onsubmit=ev=>{
+  ev.preventDefault();
+  const name=$('nm').value.trim(),msg=$('ms').value.trim();
+  if(!name||!msg){$('er').textContent='이름과 메시지를 모두 적어주세요.';return}
+  $('er').textContent='';
+  STORE.add(Object.assign({},st,{name,msg,ts:Date.now()}));
+  $('ms').value='';$('ct').textContent='0 / 300';render();
+  document.querySelector('.stand').scrollIntoView({behavior:'smooth'});
+};
+paint();render();
+</script>
+</body>
+</html>
